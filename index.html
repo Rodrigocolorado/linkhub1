@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101410">
+  <meta name="description" content="Todos os meus links em um só lugar.">
+  <title>LinkHub — seus links em um só lugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">L</span> link<span>hub</span></a>
+    <button class="edit-toggle" id="editToggle" type="button"><span>✦</span> Personalizar</button>
+  </header>
+
+  <main id="top" class="layout">
+    <section class="profile-card" aria-label="Perfil público">
+      <div class="profile-cover"></div>
+      <div class="profile-content">
+        <div class="avatar-wrap"><img id="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces" alt="Foto do perfil"></div>
+        <div class="verified-line"><h1 id="profileName">Rodrigo Systems</h1><span class="verified" title="Perfil demonstrativo">✓</span></div>
+        <p id="profileBio" class="bio">Tecnologia, inovação e soluções digitais que impulsionam negócios.</p>
+        <div class="socials" id="socials">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        </div>
+        <div class="links-list" id="linksList"></div>
+        <button class="share-button" id="shareButton" type="button">↗ Compartilhar meu perfil</button>
+        <div class="profile-footer"><span>Feito com <b>♥</b> no LinkHub</span><button id="qrButton" type="button">▦ Meu QR Code</button></div>
+      </div>
+    </section>
+
+    <aside class="editor" id="editor" aria-label="Painel de personalização" hidden>
+      <div class="editor-heading"><div><span class="eyebrow">SEU ESPAÇO</span><h2>Personalizar perfil</h2></div><button class="close-editor" id="closeEditor" aria-label="Fechar">×</button></div>
+      <p class="editor-note">Edite os dados abaixo. As alterações ficam salvas neste navegador.</p>
+      <label>Nome do perfil<input id="nameInput" maxlength="45" value="Rodrigo Systems"></label>
+      <label>Descrição<textarea id="bioInput" rows="3" maxlength="130">Tecnologia, inovação e soluções digitais que impulsionam negócios.</textarea></label>
+      <label>URL da foto<input id="avatarInput" type="url" placeholder="https://..." value="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces"></label>
+      <div class="section-title"><h3>Adicionar link</h3><span>+</span></div>
+      <label>Título<input id="linkTitle" maxlength="45" placeholder="Ex.: Fale comigo no WhatsApp"></label>
+      <label>Endereço (URL)<input id="linkUrl" type="url" placeholder="https://..." ></label>
+      <button class="primary-button" id="addLink" type="button">+ Adicionar link</button>
+      <div class="section-title"><h3>Seus links</h3><span id="linkCount">0</span></div>
+      <div class="editor-links" id="editorLinks"></div>
+      <div class="section-title"><h3>Aparência</h3></div>
+      <div class="themes" role="group" aria-label="Escolher tema">
+        <button class="theme-option active" data-theme="dark" type="button"><i class="swatch dark-swatch"></i>Escuro</button>
+        <button class="theme-option" data-theme="light" type="button"><i class="swatch light-swatch"></i>Claro</button>
+        <button class="theme-option" data-theme="violet" type="button"><i class="swatch violet-swatch"></i>Violeta</button>
+      </div>
+      <button class="reset-button" id="resetButton" type="button">Restaurar exemplo inicial</button>
+    </aside>
+  </main>
+
+  <div class="modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-card"><button class="modal-close" id="closeQr" aria-label="Fechar">×</button><span class="eyebrow">COMPARTILHE</span><h2 id="qrTitle">Seu QR Code</h2><p>Escaneie para abrir seu perfil LinkHub.</p><img id="qrImage" alt="QR Code do perfil"><button class="primary-button" id="downloadQr" type="button">Baixar QR Code</button><small>O QR Code usa o endereço atual desta página.</small></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">LINKHUB <span>•</span> SEU MUNDO EM UM LINK</footer>
+  <script src="script.js"></script>
+</body>
+</html>
