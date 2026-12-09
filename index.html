@@ -30,15 +30,14 @@
           <div class="avatar-tip" id="avatarTip" role="tooltip" hidden>
             <strong>Dica: foto de rosto</strong>
             <span>Use uma foto de rosto, bem centralizada e com boa luz. Tamanho padrão: 240 × 240 px (quadrada).</span>
-            <button class="tip-action" id="tipUpload" type="button">Escolher foto do computador</button>
           </div>
         </div>
         <div class="verified-line"><h1 id="profileName">Rodrigo Systems</h1><span class="verified" title="Perfil demonstrativo">✓</span></div>
         <p id="profileBio" class="bio">Tecnologia, inovação e soluções digitais que impulsionam negócios.</p>
         <div class="socials" id="socials">
-          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a id="soc-instagram" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+          <a id="soc-youtube" href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+          <a id="soc-linkedin" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
         </div>
         <div class="links-list" id="linksList"></div>
         <button class="share-button" id="shareButton" type="button">↗ Compartilhar meu perfil</button>
@@ -62,6 +61,12 @@
         <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
       <label>Ou use o endereço de uma imagem (URL)<input id="avatarInput" type="url" placeholder="https://..."></label>
+
+      <div class="section-title"><h3>Redes sociais</h3><span>ícones do perfil</span></div>
+      <p class="hint">Cole o seu endereço em cada rede. Deixe em branco para ocultar o ícone.</p>
+      <label>Instagram<input id="socInput-instagram" type="text" inputmode="url" placeholder="https://instagram.com/seu-usuario" autocomplete="off"></label>
+      <label>YouTube<input id="socInput-youtube" type="text" inputmode="url" placeholder="https://youtube.com/@seu-canal" autocomplete="off"></label>
+      <label>LinkedIn<input id="socInput-linkedin" type="text" inputmode="url" placeholder="https://linkedin.com/in/seu-perfil" autocomplete="off"></label>
 
       <div class="section-title"><h3>Adicionar link</h3><span>+</span></div>
       <form id="linkForm" novalidate>
