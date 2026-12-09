@@ -7,6 +7,11 @@ const defaults = {
   bio: 'Tecnologia, inovação e soluções digitais que impulsionam negócios.',
   avatar: DEFAULT_AVATAR,
   theme: 'dark',
+  socials: {
+    instagram: 'https://instagram.com/',
+    youtube: 'https://youtube.com/',
+    linkedin: 'https://linkedin.com/'
+  },
   links: [
     { title: 'Fale comigo pelo WhatsApp', url: 'https://wa.me/5500000000000', icon: '☏' },
     { title: 'Conheça meus projetos', url: 'https://github.com/', icon: '⌘' },
@@ -20,6 +25,9 @@ const clone = (obj) => JSON.parse(JSON.stringify(obj));
 let data;
 try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || clone(defaults); }
 catch { data = clone(defaults); }
+// Perfis salvos antes desta versão não têm redes sociais: completa com o padrão.
+data.socials = Object.assign({}, defaults.socials, data.socials || {});
+const SOCIAL_KEYS = ['instagram', 'youtube', 'linkedin'];
 
 const $ = (id) => document.getElementById(id);
 
@@ -108,6 +116,14 @@ function render() {
   // Não mostra o código base64 no campo de URL
   $('avatarInput').value = isDataImage(data.avatar) ? '' : data.avatar;
 
+  SOCIAL_KEYS.forEach((key) => {
+    const url = safeUrl(data.socials[key]);
+    const a = $('soc-' + key);
+    a.hidden = !url;
+    if (url) a.href = url;
+    $('socInput-' + key).value = data.socials[key] || '';
+  });
+
   $('linksList').innerHTML = '';
   data.links.forEach((link) => {
     const url = safeUrl(link.url);
@@ -187,7 +203,6 @@ function processImage(file) {
 
 function openFilePicker() { $('fileInput').click(); }
 $('uploadBtn').addEventListener('click', openFilePicker);
-$('tipUpload').addEventListener('click', () => { hideTip(); openFilePicker(); });
 
 $('fileInput').addEventListener('change', async (e) => {
   const file = e.target.files[0];
@@ -215,6 +230,17 @@ function hideTip() { $('avatarTip').hidden = true; }
 $('avatarBtn').addEventListener('click', (e) => { e.stopPropagation(); $('avatarTip').hidden ? showTip() : hideTip(); });
 document.addEventListener('click', (e) => { if (!e.target.closest('.avatar-area')) hideTip(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideTip(); $('qrModal').hidden = true; } });
+
+/* ---------- Redes sociais ---------- */
+SOCIAL_KEYS.forEach((key) => {
+  $('socInput-' + key).addEventListener('change', (e) => {
+    const v = e.target.value.trim();
+    if (!v) { data.socials[key] = ''; save(); toast('Ícone ocultado'); return; }
+    const url = normalizeUrl(v);
+    if (!url) { toast('Informe um endereço válido'); return; }
+    data.socials[key] = url; save(); toast('Endereço salvo');
+  });
+});
 
 /* ---------- Links ---------- */
 $('linkForm').addEventListener('submit', (e) => {
