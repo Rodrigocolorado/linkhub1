@@ -22,7 +22,17 @@
     <section class="profile-card" aria-label="Perfil público">
       <div class="profile-cover"></div>
       <div class="profile-content">
-        <div class="avatar-wrap"><img id="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces" alt="Foto do perfil"></div>
+        <div class="avatar-area">
+          <button class="avatar-wrap" id="avatarBtn" type="button" aria-label="Alterar foto do perfil" aria-describedby="avatarTip">
+            <img id="avatar" width="240" height="240" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces" alt="Foto do perfil">
+            <span class="avatar-badge" aria-hidden="true">📷</span>
+          </button>
+          <div class="avatar-tip" id="avatarTip" role="tooltip" hidden>
+            <strong>Dica: foto de rosto</strong>
+            <span>Use uma foto de rosto, bem centralizada e com boa luz. Tamanho padrão: 240 × 240 px (quadrada).</span>
+            <button class="tip-action" id="tipUpload" type="button">Escolher foto do computador</button>
+          </div>
+        </div>
         <div class="verified-line"><h1 id="profileName">Rodrigo Systems</h1><span class="verified" title="Perfil demonstrativo">✓</span></div>
         <p id="profileBio" class="bio">Tecnologia, inovação e soluções digitais que impulsionam negócios.</p>
         <div class="socials" id="socials">
@@ -41,12 +51,27 @@
       <p class="editor-note">Edite os dados abaixo. As alterações ficam salvas neste navegador.</p>
       <label>Nome do perfil<input id="nameInput" maxlength="45" value="Rodrigo Systems"></label>
       <label>Descrição<textarea id="bioInput" rows="3" maxlength="130">Tecnologia, inovação e soluções digitais que impulsionam negócios.</textarea></label>
-      <label>URL da foto<input id="avatarInput" type="url" placeholder="https://..." value="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces"></label>
+      <div class="section-title"><h3>Foto do perfil</h3><span>240 × 240 px</span></div>
+      <div class="photo-box">
+        <img class="photo-preview" id="photoPreview" width="240" height="240" alt="Pré-visualização da foto">
+        <div class="photo-actions">
+          <p class="hint">💡 Dica: use uma foto de rosto, centralizada. A imagem é recortada e ajustada para 240 × 240 px automaticamente.</p>
+          <button class="primary-button" id="uploadBtn" type="button">⬆ Enviar foto do computador</button>
+          <button class="ghost-button" id="removePhoto" type="button">Remover foto (usar padrão)</button>
+        </div>
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <label>Ou use o endereço de uma imagem (URL)<input id="avatarInput" type="url" placeholder="https://..."></label>
+
       <div class="section-title"><h3>Adicionar link</h3><span>+</span></div>
-      <label>Título<input id="linkTitle" maxlength="45" placeholder="Ex.: Fale comigo no WhatsApp"></label>
-      <label>Endereço (URL)<input id="linkUrl" type="url" placeholder="https://..." ></label>
-      <button class="primary-button" id="addLink" type="button">+ Adicionar link</button>
+      <form id="linkForm" novalidate>
+        <label>Título<input id="linkTitle" maxlength="45" placeholder="Ex.: Fale comigo no WhatsApp" autocomplete="off"></label>
+        <label>Endereço (URL)<input id="linkUrl" type="text" inputmode="url" placeholder="exemplo.com ou https://..." autocomplete="off"></label>
+        <button class="primary-button" id="addLink" type="submit">+ Adicionar link</button>
+      </form>
+
       <div class="section-title"><h3>Seus links</h3><span id="linkCount">0</span></div>
+      <p class="hint">Use ▲ ▼ para reordenar, ✎ para editar e 🗑 para excluir.</p>
       <div class="editor-links" id="editorLinks"></div>
       <div class="section-title"><h3>Aparência</h3></div>
       <div class="themes" role="group" aria-label="Escolher tema">
